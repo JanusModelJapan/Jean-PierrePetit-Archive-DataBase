@@ -3,615 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jean-Pierre Petit 発言アーカイブ (全267本)</title>
+<meta name="color-scheme" content="dark light">
+<title>Jean-Pierre Petit 総合アーカイブ (DB1–DB4)</title>
+<link rel="stylesheet" href="solid-theme.css">
 <style>
-  :root {
-    --bg: #0b1120;
-    --surface: #151e32;
-    --surface2: #1e293b;
-    --border: #334155;
-    --text: #f1f5f9;
-    --text-strong: #ffffff;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-text: #7dd3fc;
-    --header-bg: linear-gradient(135deg, #0b1120 0%, #1e1b4b 60%, #0f172a 100%);
-    --base-font: 15px;
-    --line-h: 1.72;
-  }
-  body.theme-light {
-    --bg: #f4f6fa;
-    --surface: #ffffff;
-    --surface2: #eef2f7;
-    --border: #cbd5e1;
-    --text: #0f172a;
-    --text-strong: #020617;
-    --muted: #475569;
-    --accent: #0369a1;
-    --accent-text: #0369a1;
-    --header-bg: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 60%, #f8fafc 100%);
-  }
-  body.font-large { --base-font: 18.5px; --line-h: 1.9; }
-  body.font-xlarge { --base-font: 21.5px; --line-h: 2.0; }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: var(--base-font);
-    line-height: var(--line-h);
-    -webkit-text-size-adjust: 100%;
-  }
-
-  .site-nav {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 28px;
-    background: #070b14;
-    border-bottom: 1px solid var(--border);
-    font-size: 13.5px;
-  }
-  body.theme-light .site-nav { background: #e2e8f0; }
-  .site-nav-links, .site-nav-lang {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .site-nav a, .lang-btn {
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 13px;
-    font-family: inherit;
-    transition: all 0.15s;
-  }
-  .site-nav a:hover, .lang-btn:hover {
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 28px 64px; }
+  .header-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: calc(var(--base-font) * 1.28);
+    font-weight: 700;
     color: var(--text-strong);
-    border-color: var(--accent);
-  }
-  .site-nav a.current, .lang-btn.active {
-    background: var(--accent);
-    color: #0b1120;
-    border-color: var(--accent);
-  }
-  body.theme-light .site-nav a.current,
-  body.theme-light .lang-btn.active { color: #ffffff; }
-
-  header {
-    background: var(--header-bg);
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--border);
-    padding: 32px 28px 26px;
   }
-  .header-inner { max-width: 1040px; margin: 0 auto; }
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  header h1 {
-    margin: 0;
-    font-size: calc(var(--base-font) * 1.55);
-    color: var(--text-strong);
-    line-height: 1.35;
-  }
-  .updated-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: calc(var(--base-font) * 0.8);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  header p {
-    margin: 0;
-    color: var(--muted);
-    font-size: calc(var(--base-font) * 0.96);
-  }
-  .stats-bar {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-  }
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
-  }
-  .stat-card .num { font-size: calc(var(--base-font) * 1.22); font-weight: 700; color: var(--accent); }
-  .stat-card .lbl { font-size: calc(var(--base-font) * 0.78); color: var(--muted); }
-
-  .a11y-bar {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 10px 28px;
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-    font-size: 13.5px;
-  }
-  .a11y-inner {
-    max-width: 1040px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .a11y-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .a11y-label { font-weight: 700; color: var(--muted); font-size: 13px; margin-right: 2px; }
-  .a11y-btn {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 10px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .a11y-btn.active {
-    background: var(--accent);
-    color: #0b1120;
-    border-color: var(--accent);
-  }
-  body.theme-light .a11y-btn.active { color: #ffffff; }
-
-  main {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 28px 24px 56px;
-  }
+  .sec-title:first-child { margin-top: 0; }
   .db-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
+    gap: 14px;
   }
   .db-card {
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
+    padding: 20px 22px;
     color: var(--text);
-    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+    transition: border-color 0.15s;
   }
-  .db-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  }
+  .db-card:hover { text-decoration: none; }
   .db-badge {
     display: inline-block;
     align-self: flex-start;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
     background: var(--surface2);
     color: var(--accent-text);
     border: 1px solid var(--border);
     margin-bottom: 10px;
   }
-  .db-card h2 {
-    margin: 0 0 10px;
-    font-size: calc(var(--base-font) * 1.2);
-    color: var(--text-strong);
+  .db-card h3 {
+    margin: 0 0 8px;
+    font-size: calc(var(--base-font) * 1.12);
     line-height: 1.4;
   }
   .db-card p {
     margin: 0 0 14px;
     color: var(--muted);
-    font-size: calc(var(--base-font) * 0.92);
+    font-size: calc(var(--base-font) * 0.9);
     flex: 1;
   }
   .db-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-size: calc(var(--base-font) * 0.82);
+    gap: 6px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
     color: var(--muted);
   }
   .db-meta span {
     background: var(--surface2);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 3px 8px;
-  }
-  .card-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    border-radius: 4px;
+    padding: 2px 8px;
   }
   .db-cta {
-    display: block;
-    text-align: center;
-    background: var(--accent);
-    color: #0b1120;
+    font-size: 13px;
     font-weight: 700;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: calc(var(--base-font) * 0.92);
-    text-decoration: none;
-    transition: opacity 0.15s;
-  }
-  .db-cta:hover { opacity: 0.92; }
-  body.theme-light .db-cta { color: #ffffff; }
-
-  .yt-link-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--surface2);
-    color: var(--text-strong);
-    border: 1px solid rgba(255, 0, 0, 0.45);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-weight: 700;
-    font-size: calc(var(--base-font) * 0.84);
-    text-decoration: none;
-    transition: all 0.15s;
-  }
-  .yt-link-btn:hover {
-    border-color: #ff0000;
-    background: rgba(255, 0, 0, 0.12);
-  }
-  .yt-icon { flex-shrink: 0; display: inline-block; }
-
-  .section-box {
-    margin-top: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 22px;
-  }
-  .section-box h3 {
-    margin: 0 0 10px;
-    font-size: calc(var(--base-font) * 1.04);
-    color: var(--text-strong);
-  }
-  .section-box p {
-    margin: 0 0 12px;
-    color: var(--muted);
-    font-size: calc(var(--base-font) * 0.88);
-  }
-  .ext-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .ext-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface2);
-    color: var(--text-strong);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-weight: 700;
-    font-size: calc(var(--base-font) * 0.9);
-    text-decoration: none;
-    transition: all 0.15s;
-  }
-  .ext-btn:hover {
-    border-color: var(--accent);
     color: var(--accent-text);
   }
-
   .note-box {
-    margin-top: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 20px;
+    margin-top: 24px;
+    padding: 15px 18px;
     color: var(--muted);
     font-size: calc(var(--base-font) * 0.88);
   }
   .note-box strong { color: var(--text-strong); }
-
-  @media (max-width: 720px) {
-    .site-nav { padding: 8px 12px; gap: 6px; }
-    .site-nav a, .lang-btn { padding: 4px 10px; font-size: 12.5px; }
-    header { padding: 22px 16px 18px; }
-    .a11y-bar { padding: 10px 14px; }
-    main { padding: 20px 14px 40px; }
-  }
+  @media (max-width: 720px) { main { padding: 20px 14px 48px; } }
 </style>
 </head>
 <body class="notranslate">
-<div class="site-nav" role="navigation" aria-label="Navigation">
+<nav class="site-nav" aria-label="Navigation">
   <div class="site-nav-links">
-    <a href="index.html" class="current" data-i18n="nav_home">🏠 トップ</a>
-    <a href="db1.html" data-i18n="nav_db1">📺 DB1: インタビュー (86)</a>
-    <a href="db2.html" data-i18n="nav_db2">📺 DB2: TV・講演 (43)</a>
-    <a href="db3.html" data-i18n="nav_db3">📺 DB3: 公式チャンネル (138)</a>
+    <a href="index.html" class="current" aria-current="page" data-i18n="nav_home">トップ</a>
+    <a href="db1.html" data-i18n="nav_db1">DB1: インタビュー (86)</a>
+    <a href="db2.html" data-i18n="nav_db2">DB2: TV・講演 (43)</a>
+    <a href="db3.html" data-i18n="nav_db3">DB3: 公式チャンネル (138)</a>
+    <a href="db4.html" data-i18n="nav_db4">DB4: 個人サイト・文書</a>
   </div>
   <div class="site-nav-lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
-    <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
-    <button type="button" class="lang-btn" data-lang="fr">🇫🇷 Français</button>
+    <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    <button type="button" class="lang-btn" data-lang="en">English</button>
+    <button type="button" class="lang-btn" data-lang="fr">Français</button>
   </div>
-</div>
+</nav>
 
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <h1 data-i18n="title">物理学者 Jean-Pierre Petit 発言アーカイブ</h1>
-      <span class="updated-badge" data-i18n="last_updated">📅 最終更新日: 2026年12月8日</span>
+      <h1 data-i18n="title">物理学者 Jean-Pierre Petit 総合アーカイブ</h1>
+      <span class="updated-badge" data-i18n="last_updated">最終更新: 2026-12-22</span>
     </div>
-    <p data-i18n="subtitle">フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）が過去のインタビュー・テレビ番組・公開講演・公式YouTubeチャンネルで語ってきた内容を横断検索できるデータベースです。</p>
+    <p data-i18n="subtitle">フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）の過去インタビュー・テレビ番組・公開講演・公式YouTube動画（全267本）と、公式サイト jp-petit.org 全体の構造・ブログ・UMMO文書・書簡を横断検索できるデータベースです。</p>
     <div class="stats-bar">
       <div class="stat-card"><div class="num">267</div><div class="lbl" data-i18n="stat_videos">収録動画 合計</div></div>
-      <div class="stat-card"><div class="num">2,336</div><div class="lbl" data-i18n="stat_hits">トピック別発言</div></div>
-      <div class="stat-card"><div class="num">1,601</div><div class="lbl" data-i18n="stat_eps">エピソード記録</div></div>
-      <div class="stat-card"><div class="num">1,255</div><div class="lbl" data-i18n="stat_nots">注目発言</div></div>
+      <div class="stat-card"><div class="num">2,962</div><div class="lbl" data-i18n="stat_nodes">個人サイト収録ノード</div></div>
+      <div class="stat-card"><div class="num">911</div><div class="lbl" data-i18n="stat_blog">ブログ (2000–2026)</div></div>
+      <div class="stat-card"><div class="num">294</div><div class="lbl" data-i18n="stat_ummo">UMMO文書</div></div>
+      <div class="stat-card"><div class="num">92</div><div class="lbl" data-i18n="stat_letters">他者との書簡・論争</div></div>
     </div>
   </div>
 </header>
 
-<div class="a11y-bar" role="region" aria-label="Display settings">
+<div class="a11y-bar" role="region" aria-label="表示設定">
   <div class="a11y-inner">
     <div class="a11y-group">
-      <span class="a11y-label" data-i18n="font_label">👁️ 文字サイズ:</span>
-      <button class="a11y-btn" data-font="normal" data-i18n="font_normal">標準</button>
-      <button class="a11y-btn" data-font="large" data-i18n="font_large">🔍 大</button>
-      <button class="a11y-btn" data-font="xlarge" data-i18n="font_xlarge">🔎 特大</button>
+      <span class="a11y-label" data-i18n="font_lbl">文字サイズ:</span>
+      <button type="button" class="a11y-btn" data-font="normal" data-i18n="font_normal">標準</button>
+      <button type="button" class="a11y-btn" data-font="large" data-i18n="font_large">大きめ</button>
+      <button type="button" class="a11y-btn" data-font="xlarge" data-i18n="font_xlarge">特大</button>
     </div>
     <div class="a11y-group">
-      <span class="a11y-label" data-i18n="theme_label">🎨 配色:</span>
-      <button class="a11y-btn" data-theme="dark" data-i18n="theme_dark">🌙 ダーク</button>
-      <button class="a11y-btn" data-theme="light" data-i18n="theme_light">☀️ ライト</button>
+      <span class="a11y-label" data-i18n="theme_lbl">配色:</span>
+      <button type="button" class="a11y-btn" data-theme="dark" data-i18n="theme_dark">ダーク</button>
+      <button type="button" class="a11y-btn" data-theme="light" data-i18n="theme_light">ライト</button>
     </div>
   </div>
 </div>
 
 <main>
+  <h2 class="sec-title" data-i18n="sec_video">動画発言アーカイブ（DB1 – DB3）</h2>
   <div class="db-grid">
-    <div class="db-card">
-      <span class="db-badge" data-i18n="c1_badge">🎙️ DB1 · インタビュー</span>
-      <h2 data-i18n="c1_title">研究解説 &amp; インタビュー発言アーカイブ</h2>
-      <p data-i18n="c1_desc">7領域の研究解説（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。</p>
+    <a class="db-card" href="db1.html">
+      <span class="db-badge" data-i18n="db1_badge">DB1 · INTERVIEWS</span>
+      <h3 data-i18n="db1_title">大解剖 &amp; インタビュー発言アーカイブ</h3>
+      <p data-i18n="db1_desc">7領域のアカデミック大解剖（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。</p>
       <div class="db-meta">
-        <span data-i18n="c1_m1">📺 動画 86本</span>
-        <span data-i18n="c1_m2">🎓 7領域解説</span>
-        <span data-i18n="c1_m3">📖 エピソード 642件</span>
+        <span data-i18n="db1_m1">動画 86本</span>
+        <span data-i18n="db1_m2">7領域大解剖</span>
+        <span data-i18n="db1_m3">エピソード 642件</span>
       </div>
-      <div class="card-actions">
-        <a class="db-cta" href="db1.html" data-i18n="c1_cta">DB1 を開く →</a>
-        <a class="yt-link-btn" href="https://youtube.com/playlist?list=PLEJmHPgMLM_4&si=jMME5UOCh7dxrnCx" target="_blank" rel="noopener">
-          <svg class="yt-icon" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><polygon points="11,5.5 11,14.5 19.5,10" fill="#FFFFFF"/></svg>
-          <span data-i18n="yt_db1">YouTube プレイリスト（インタビュー系）</span> ↗
-        </a>
-      </div>
-    </div>
+      <span class="db-cta" data-i18n="db1_cta">DB1 を開く →</span>
+    </a>
 
-    <div class="db-card">
-      <span class="db-badge" data-i18n="c2_badge">📺 DB2 · テレビ・講演</span>
-      <h2 data-i18n="c2_title">テレビ番組・公開講演アーカイブ</h2>
-      <p data-i18n="c2_desc">過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。</p>
+    <a class="db-card" href="db2.html">
+      <span class="db-badge" data-i18n="db2_badge">DB2 · TV &amp; LECTURES</span>
+      <h3 data-i18n="db2_title">テレビ番組・公開講演アーカイブ</h3>
+      <p data-i18n="db2_desc">過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。</p>
       <div class="db-meta">
-        <span data-i18n="c2_m1">📺 動画 43本</span>
-        <span data-i18n="c2_m2">🎯 発言記録 281件</span>
-        <span data-i18n="c2_m3">📖 エピソード 226件</span>
+        <span data-i18n="db2_m1">動画 43本</span>
+        <span data-i18n="db2_m2">発言ヒット 281件</span>
+        <span data-i18n="db2_m3">エピソード 226件</span>
       </div>
-      <div class="card-actions">
-        <a class="db-cta" href="db2.html" data-i18n="c2_cta">DB2 を開く →</a>
-        <a class="yt-link-btn" href="https://youtube.com/playlist?list=PLW3_zGV9ur74&si=LTbGUsEBhitJPriv" target="_blank" rel="noopener">
-          <svg class="yt-icon" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><polygon points="11,5.5 11,14.5 19.5,10" fill="#FFFFFF"/></svg>
-          <span data-i18n="yt_db2">YouTube プレイリスト（テレビ・講演系）</span> ↗
-        </a>
-      </div>
-    </div>
+      <span class="db-cta" data-i18n="db2_cta">DB2 を開く →</span>
+    </a>
 
-    <div class="db-card">
-      <span class="db-badge" data-i18n="c3_badge">🎬 DB3 · 公式チャンネル</span>
-      <h2 data-i18n="c3_title">公式YouTubeチャンネル発言アーカイブ</h2>
-      <p data-i18n="c3_desc">J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。</p>
+    <a class="db-card" href="db3.html">
+      <span class="db-badge" data-i18n="db3_badge">DB3 · OFFICIAL YOUTUBE</span>
+      <h3 data-i18n="db3_title">公式YouTubeチャンネル発言アーカイブ</h3>
+      <p data-i18n="db3_desc">J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。</p>
       <div class="db-meta">
-        <span data-i18n="c3_m1">📺 動画 138本</span>
-        <span data-i18n="c3_m2">🎯 発言記録 1,013件</span>
-        <span data-i18n="c3_m3">📖 エピソード 733件</span>
+        <span data-i18n="db3_m1">動画 138本</span>
+        <span data-i18n="db3_m2">発言ヒット 1,013件</span>
+        <span data-i18n="db3_m3">エピソード 733件</span>
       </div>
-      <div class="card-actions">
-        <a class="db-cta" href="db3.html" data-i18n="c3_cta">DB3 を開く →</a>
-        <a class="yt-link-btn" href="https://www.youtube.com/@Jean-Pierre-PETIT" target="_blank" rel="noopener">
-          <svg class="yt-icon" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><polygon points="11,5.5 11,14.5 19.5,10" fill="#FFFFFF"/></svg>
-          <span data-i18n="yt_db3">YouTube 公式チャンネル（@Jean-Pierre-PETIT）</span> ↗
-        </a>
-      </div>
-    </div>
+      <span class="db-cta" data-i18n="db3_cta">DB3 を開く →</span>
+    </a>
+  </div>
+
+  <h2 class="sec-title" data-i18n="sec_site">個人サイト構造・ブログ・UMMO・書簡（DB4）</h2>
+  <div class="db-grid">
+    <a class="db-card" href="db4.html#tree">
+      <span class="db-badge">DB4 · SITE TREE</span>
+      <h3 data-i18n="db4_tree_title">jp-petit.org 全体ツリー構造マップ</h3>
+      <p data-i18n="db4_tree_desc">公式サイト全体の65ディレクトリ・2,962ノード（HTML 1,193頁・PDF 1,107件・音声/動画 662件）を折りたたみ式エクスプローラーで探索・検索できます。</p>
+      <div class="db-meta"><span>2,962 nodes</span><span>HTML 1,193</span><span>PDF 1,107</span></div>
+      <span class="db-cta" data-i18n="db4_tree_cta">ツリーマップを開く →</span>
+    </a>
+
+    <a class="db-card" href="db4.html#blog">
+      <span class="db-badge">DB4 · NOUVEAUTÉS</span>
+      <h3 data-i18n="db4_blog_title">ブログ（Nouveautés / News）</h3>
+      <p data-i18n="db4_blog_desc">2000年2月〜2026年11月までの26年分の記事を年代・テーマタグ・キーワードで横断検索。記事内リンクや添付PDFへ直接アクセスできます。</p>
+      <div class="db-meta"><span>911 entries</span><span>2000–2026</span></div>
+      <span class="db-cta" data-i18n="db4_blog_cta">ブログDBを開く →</span>
+    </a>
+
+    <a class="db-card" href="db4.html#ummo">
+      <span class="db-badge">DB4 · UMMO</span>
+      <h3 data-i18n="db4_ummo_title">ユミットの手紙（UMMO文書）</h3>
+      <p data-i18n="db4_ummo_desc">年代順一覧（som-chrono.htm）を完全構造化。Darnaude / Farriols 番号・年代・テーマ別に検索でき、仏語訳PDF・西語原本スキャンへ直結しています。</p>
+      <div class="db-meta"><span>294 docs</span><span>FR PDF / ES Scan</span></div>
+      <span class="db-cta" data-i18n="db4_ummo_cta">UMMO文書DBを開く →</span>
+    </a>
+
+    <a class="db-card" href="db4.html#letters">
+      <span class="db-badge">DB4 · CORRESPONDANCE</span>
+      <h3 data-i18n="db4_let_title">他者との書簡・往復書簡・論争</h3>
+      <p data-i18n="db4_let_desc">Damour・Luminet・Souriau・Sakharov・Hossenfelder・Combes・科学アカデミー等との書簡・公開書簡・応答文を相手人物別に整理しました。</p>
+      <div class="db-meta"><span>92 items</span><span>Correspondents</span></div>
+      <span class="db-cta" data-i18n="db4_let_cta">書簡DBを開く →</span>
+    </a>
   </div>
 
   <div class="note-box">
-    <strong data-i18n="note_title">💡 使い方・補足:</strong>
-    <span data-i18n="note_body">各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。YouTubeプレイリストには一部動画の重複や欠けがある場合があります。右上の言語切替、文字サイズ、配色設定は3つのデータベースすべてに引き継がれ、フランス語表示では動画タイトルと本人の発言引用（原文）をそのまま保持します。</span>
+    <strong data-i18n="hint_title">使い方:</strong>
+    <span data-i18n="hint_body">上部の言語切替（日本語 / English / Français）および文字サイズ・ダーク／ライト配色設定は DB1〜DB4 すべてのページに引き継がれます。</span>
   </div>
-
-  <section class="section-box">
-    <h3 data-i18n="links_title">🌐 関連サイト・お問い合わせ</h3>
-    <p data-i18n="links_desc">本アーカイブの公開元サイト（Janus Model Japan）およびお問い合わせフォームはこちらです。</p>
-    <div class="ext-links">
-      <a class="ext-btn" href="https://janusmodel-japan.blogspot.com/" target="_blank" rel="noopener" data-i18n="link_site">🌐 Janus Model Japan 公式サイト ↗</a>
-      <a class="ext-btn" href="https://janusmodel-japan.blogspot.com/2025/04/blog-post_22.html" target="_blank" rel="noopener" data-i18n="link_contact">✉️ お問い合わせフォーム ↗</a>
-    </div>
-  </section>
 </main>
 
 <script>
 const STRINGS = {
   ja: {
-    page_title: "物理学者 Jean-Pierre Petit 発言アーカイブ (全267本)",
-    nav_home: "🏠 トップ",
-    nav_db1: "📺 DB1: インタビュー (86)",
-    nav_db2: "📺 DB2: TV・講演 (43)",
-    nav_db3: "📺 DB3: 公式チャンネル (138)",
-    title: "物理学者 Jean-Pierre Petit 発言アーカイブ",
-    last_updated: "📅 最終更新日: 2026年12月8日",
-    subtitle: "フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）が過去のインタビュー・テレビ番組・公開講演・公式YouTubeチャンネルで語ってきた内容を横断検索できるデータベースです。",
-    stat_videos: "収録動画 合計",
-    stat_hits: "トピック別発言",
-    stat_eps: "エピソード記録",
-    stat_nots: "注目発言",
-    font_label: "👁️ 文字サイズ:",
-    font_normal: "標準",
-    font_large: "🔍 大",
-    font_xlarge: "🔎 特大",
-    theme_label: "🎨 配色:",
-    theme_dark: "🌙 ダーク",
-    theme_light: "☀️ ライト",
-    c1_badge: "🎙️ DB1 · インタビュー",
-    c1_title: "研究解説 & インタビュー発言アーカイブ",
-    c1_desc: "7領域の研究解説（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。",
-    c1_m1: "📺 動画 86本", c1_m2: "🎓 7領域解説", c1_m3: "📖 エピソード 642件",
-    c1_cta: "DB1 を開く →",
-    yt_db1: "YouTube プレイリスト（インタビュー系）",
-    c2_badge: "📺 DB2 · テレビ・講演",
-    c2_title: "テレビ番組・公開講演アーカイブ",
-    c2_desc: "過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。",
-    c2_m1: "📺 動画 43本", c2_m2: "🎯 発言記録 281件", c2_m3: "📖 エピソード 226件",
-    c2_cta: "DB2 を開く →",
-    yt_db2: "YouTube プレイリスト（テレビ・講演系）",
-    c3_badge: "🎬 DB3 · 公式チャンネル",
-    c3_title: "公式YouTubeチャンネル発言アーカイブ",
-    c3_desc: "J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。",
-    c3_m1: "📺 動画 138本", c3_m2: "🎯 発言記録 1,013件", c3_m3: "📖 エピソード 733件",
-    c3_cta: "DB3 を開く →",
-    yt_db3: "YouTube 公式チャンネル（@Jean-Pierre-PETIT）",
-    note_title: "💡 使い方・補足:",
-    note_body: "各データベース内のタイムスタンプ（▶ 00:00 等）をクリックすると、YouTubeの該当箇所から直接再生できます。YouTubeプレイリストには一部動画の重複や欠けがある場合があります。右上の言語切替、文字サイズ、配色設定は3つのデータベースすべてに引き継がれ、フランス語表示では動画タイトルと本人の発言引用（原文）をそのまま保持します。",
-    links_title: "🌐 関連サイト・お問い合わせ",
-    links_desc: "本アーカイブの公開元サイト（Janus Model Japan）およびお問い合わせフォームはこちらです。",
-    link_site: "🌐 Janus Model Japan 公式サイト ↗",
-    link_contact: "✉️ お問い合わせフォーム ↗"
+    page_title: "物理学者 Jean-Pierre Petit 総合アーカイブ (DB1–DB4)",
+    nav_home: "トップ", nav_db1: "DB1: インタビュー (86)", nav_db2: "DB2: TV・講演 (43)", nav_db3: "DB3: 公式チャンネル (138)", nav_db4: "DB4: 個人サイト・文書",
+    title: "物理学者 Jean-Pierre Petit 総合アーカイブ",
+    last_updated: "最終更新: 2026-12-22",
+    subtitle: "フランスの天体物理学者・流体力学者ジャン＝ピエール・プチ氏（Jean-Pierre Petit）の過去インタビュー・テレビ番組・公開講演・公式YouTube動画（全267本）と、公式サイト jp-petit.org 全体の構造・ブログ・UMMO文書・書簡を横断検索できるデータベースです。",
+    stat_videos: "収録動画 合計", stat_nodes: "個人サイト収録ノード", stat_blog: "ブログ (2000–2026)", stat_ummo: "UMMO文書", stat_letters: "他者との書簡・論争",
+    font_lbl: "文字サイズ:", font_normal: "標準", font_large: "大きめ", font_xlarge: "特大",
+    theme_lbl: "配色:", theme_dark: "ダーク", theme_light: "ライト",
+    sec_video: "動画発言アーカイブ（DB1 – DB3）",
+    sec_site: "個人サイト構造・ブログ・UMMO・書簡（DB4）",
+    db1_badge: "DB1 · INTERVIEWS", db1_title: "大解剖 & インタビュー発言アーカイブ", db1_desc: "7領域のアカデミック大解剖（JANUS宇宙論・MHD・数学/トポロジー・UMMO・哲学など）に加え、全86本のインタビュー動画をトピック別・年代順エピソード・注目発言から検索できます。", db1_m1: "動画 86本", db1_m2: "7領域大解剖", db1_m3: "エピソード 642件", db1_cta: "DB1 を開く →",
+    db2_badge: "DB2 · TV & LECTURES", db2_title: "テレビ番組・公開講演アーカイブ", db2_desc: "過去のTV出演・学会発表・公開講演・MHD実験デモンストレーションなど全43本を収録。トピック別マップや年代順エピソードで発言を辿れます。", db2_m1: "動画 43本", db2_m2: "発言ヒット 281件", db2_m3: "エピソード 226件", db2_cta: "DB2 を開く →",
+    db3_badge: "DB3 · OFFICIAL YOUTUBE", db3_title: "公式YouTubeチャンネル発言アーカイブ", db3_desc: "J.-P. Petit氏本人の公式チャンネル動画138本を網羅。JANUSモデル・Plugstar・ITER批判・MHD・科学界との論争などの詳細な解説を横断検索できます。", db3_m1: "動画 138本", db3_m2: "発言ヒット 1,013件", db3_m3: "エピソード 733件", db3_cta: "DB3 を開く →",
+    db4_tree_title: "jp-petit.org 全体ツリー構造マップ", db4_tree_desc: "公式サイト全体の65ディレクトリ・2,962ノード（HTML 1,193頁・PDF 1,107件・音声/動画 662件）を折りたたみ式エクスプローラーで探索・検索できます。", db4_tree_cta: "ツリーマップを開く →",
+    db4_blog_title: "ブログ（Nouveautés / News）", db4_blog_desc: "2000年2月〜2026年11月までの26年分の記事を年代・テーマタグ・キーワードで横断検索。記事内リンクや添付PDFへ直接アクセスできます。", db4_blog_cta: "ブログDBを開く →",
+    db4_ummo_title: "ユミットの手紙（UMMO文書）", db4_ummo_desc: "年代順一覧（som-chrono.htm）を完全構造化。Darnaude / Farriols 番号・年代・テーマ別に検索でき、仏語訳PDF・西語原本スキャンへ直結しています。", db4_ummo_cta: "UMMO文書DBを開く →",
+    db4_let_title: "他者との書簡・往復書簡・論争", db4_let_desc: "Damour・Luminet・Souriau・Sakharov・Hossenfelder・Combes・科学アカデミー等との書簡・公開書簡・応答文を相手人物別に整理しました。", db4_let_cta: "書簡DBを開く →",
+    hint_title: "使い方:", hint_body: "上部の言語切替（日本語 / English / Français）および文字サイズ・ダーク／ライト配色設定は DB1〜DB4 すべてのページに引き継がれます。"
   },
   en: {
-    page_title: "Jean-Pierre Petit Statement Archive (267 Videos)",
-    nav_home: "🏠 Home",
-    nav_db1: "📺 DB1: Interviews (86)",
-    nav_db2: "📺 DB2: TV & Lectures (43)",
-    nav_db3: "📺 DB3: Official Channel (138)",
-    title: "Jean-Pierre Petit Statement Archive",
-    last_updated: "📅 Last updated: December 8, 2026",
-    subtitle: "A searchable database covering 267 videos of French astrophysicist and fluid dynamicist Jean-Pierre Petit across interviews, television appearances, public lectures, and his official YouTube channel.",
-    stat_videos: "Total Videos",
-    stat_hits: "Topic Entries",
-    stat_eps: "Episodes",
-    stat_nots: "Notable Statements",
-    font_label: "👁️ Font size:",
-    font_normal: "Normal",
-    font_large: "🔍 Large",
-    font_xlarge: "🔎 XL",
-    theme_label: "🎨 Theme:",
-    theme_dark: "🌙 Dark",
-    theme_light: "☀️ Light",
-    c1_badge: "🎙️ DB1 · Interviews",
-    c1_title: "Research Overview & Interview Archive",
-    c1_desc: "Includes a 7-domain technical overview (Janus cosmology, MHD, geometry/topology, UMMO, philosophy) plus 86 interview videos indexed by topic, chronological episodes, and notable statements.",
-    c1_m1: "📺 86 Videos", c1_m2: "🎓 7 Domains", c1_m3: "📖 642 Episodes",
-    c1_cta: "Open DB1 →",
-    yt_db1: "YouTube Playlist (Interviews)",
-    c2_badge: "📺 DB2 · TV & Lectures",
-    c2_title: "TV Appearances & Public Lectures Archive",
-    c2_desc: "43 television appearances, academic talks, public conferences, and MHD demonstrations, searchable via topic maps and chronological episodes.",
-    c2_m1: "📺 43 Videos", c2_m2: "🎯 281 Entries", c2_m3: "📖 226 Episodes",
-    c2_cta: "Open DB2 →",
-    yt_db2: "YouTube Playlist (TV & Lectures)",
-    c3_badge: "🎬 DB3 · Official Channel",
-    c3_title: "Official YouTube Channel Archive",
-    c3_desc: "138 videos from Jean-Pierre Petit's official channel covering the Janus cosmological model, Plugstar, ITER critique, MHD, and debates with mainstream physics.",
-    c3_m1: "📺 138 Videos", c3_m2: "🎯 1,013 Entries", c3_m3: "📖 733 Episodes",
-    c3_cta: "Open DB3 →",
-    yt_db3: "Official YouTube Channel (@Jean-Pierre-PETIT)",
-    note_title: "💡 Guide & Notes:",
-    note_body: "Click any timestamp (▶ 00:00) inside the databases to jump directly to that moment on YouTube. The YouTube playlists may contain minor duplicates or missing videos. Language, font size, and theme settings carry over across all three databases, and original French video titles are preserved.",
-    links_title: "🌐 Website & Contact",
-    links_desc: "Visit the Janus Model Japan website or reach out via the contact form.",
-    link_site: "🌐 Janus Model Japan Website ↗",
-    link_contact: "✉️ Contact Form ↗"
+    page_title: "Jean-Pierre Petit Complete Archive (DB1–DB4)",
+    nav_home: "Home", nav_db1: "DB1: Interviews (86)", nav_db2: "DB2: TV & Lectures (43)", nav_db3: "DB3: Official Channel (138)", nav_db4: "DB4: Website & Docs",
+    title: "Jean-Pierre Petit Complete Archive",
+    last_updated: "Updated: 2026-12-22",
+    subtitle: "Searchable archive of French astrophysicist Jean-Pierre Petit: 267 videos across interviews, TV appearances, public lectures, and his official YouTube channel, plus the complete jp-petit.org site map, 26-year blog, UMMO letters, and correspondence.",
+    stat_videos: "Total Videos", stat_nodes: "Website Nodes", stat_blog: "Blog (2000–2026)", stat_ummo: "UMMO Docs", stat_letters: "Correspondence",
+    font_lbl: "Text size:", font_normal: "Normal", font_large: "Large", font_xlarge: "X-Large",
+    theme_lbl: "Theme:", theme_dark: "Dark", theme_light: "Light",
+    sec_video: "Video Statement Archives (DB1 – DB3)",
+    sec_site: "Personal Website, Blog, UMMO & Correspondence (DB4)",
+    db1_badge: "DB1 · INTERVIEWS", db1_title: "Academic Breakdown & Interviews Archive", db1_desc: "7-domain academic anatomy (JANUS cosmology, MHD, topology, UMMO, philosophy) plus 86 interview videos searchable by topic, chronological episodes, and notable statements.", db1_m1: "86 Videos", db1_m2: "7 Domains", db1_m3: "642 Episodes", db1_cta: "Open DB1 →",
+    db2_badge: "DB2 · TV & LECTURES", db2_title: "TV Appearances & Public Lectures", db2_desc: "43 TV broadcasts, conference talks, public lectures, and MHD experiments indexed by topic map and chronological episodes.", db2_m1: "43 Videos", db2_m2: "281 Topic Hits", db2_m3: "226 Episodes", db2_cta: "Open DB2 →",
+    db3_badge: "DB3 · OFFICIAL YOUTUBE", db3_title: "Official YouTube Channel Archive", db3_desc: "138 videos from J.-P. Petit's official channel covering the JANUS model, Plugstars, ITER critiques, MHD, and scientific debates.", db3_m1: "138 Videos", db3_m2: "1,013 Topic Hits", db3_m3: "733 Episodes", db3_cta: "Open DB3 →",
+    db4_tree_title: "jp-petit.org Full Site Tree Map", db4_tree_desc: "Interactive collapsible tree of all 65 top-level directories and 2,962 nodes (1,193 HTML pages, 1,107 PDFs, 662 media files).", db4_tree_cta: "Open Tree Map →",
+    db4_blog_title: "Blog (Nouveautés / News)", db4_blog_desc: "911 dated entries spanning 2000–2026, filterable by year, topic tags, and keywords, with direct links to sub-pages and PDFs.", db4_blog_cta: "Open Blog DB →",
+    db4_ummo_title: "UMMO Letters Archive", db4_ummo_desc: "Structured chronological index of 294 UMMO documents with Darnaude/Farriols references and direct links to French PDFs and Spanish scans.", db4_ummo_cta: "Open UMMO DB →",
+    db4_let_title: "Correspondence & Scientific Debates", db4_let_desc: "92 letters, open letters, and replies involving Damour, Luminet, Souriau, Sakharov, Hossenfelder, Combes, and the Académie des Sciences.", db4_let_cta: "Open Correspondence DB →",
+    hint_title: "Tip:", hint_body: "Language selection (日本語 / English / Français), text size, and dark/light theme preferences persist across all four databases (DB1–DB4)."
   },
   fr: {
-    page_title: "Archive des déclarations de Jean-Pierre Petit (267 vidéos)",
-    nav_home: "🏠 Accueil",
-    nav_db1: "📺 DB1 : Interviews (86)",
-    nav_db2: "📺 DB2 : TV & Conférences (43)",
-    nav_db3: "📺 DB3 : Chaîne officielle (138)",
-    title: "Archive des déclarations de Jean-Pierre Petit",
-    last_updated: "📅 Dernière mise à jour : 8 décembre 2026",
-    subtitle: "Base de données interrogeable recensant 267 vidéos de l'astrophysicien et spécialiste de mécanique des fluides Jean-Pierre Petit : interviews, émissions télévisées, conférences publiques et chaîne YouTube officielle.",
-    stat_videos: "Vidéos au total",
-    stat_hits: "Mentions par thème",
-    stat_eps: "Épisodes",
-    stat_nots: "Déclarations marquantes",
-    font_label: "👁️ Taille du texte :",
-    font_normal: "Normale",
-    font_large: "🔍 Grande",
-    font_xlarge: "🔎 Très grande",
-    theme_label: "🎨 Thème :",
-    theme_dark: "🌙 Sombre",
-    theme_light: "☀️ Clair",
-    c1_badge: "🎙️ DB1 · Interviews",
-    c1_title: "Synthèse de recherche & Archive d'interviews",
-    c1_desc: "Comprend une synthèse en 7 domaines (cosmologie Janus, MHD, géométrie/topologie, UMMO, philosophie) ainsi que 86 interviews classées par thème, épisodes chronologiques et déclarations marquantes.",
-    c1_m1: "📺 86 vidéos", c1_m2: "🎓 7 domaines", c1_m3: "📖 642 épisodes",
-    c1_cta: "Ouvrir DB1 →",
-    yt_db1: "Playlist YouTube (Interviews)",
-    c2_badge: "📺 DB2 · TV & Conférences",
-    c2_title: "Archive des émissions TV & Conférences publiques",
-    c2_desc: "43 passages télévisés, colloques, conférences publiques et démonstrations MHD, consultables par carte thématique et chronologie.",
-    c2_m1: "📺 43 vidéos", c2_m2: "🎯 281 mentions", c2_m3: "📖 226 épisodes",
-    c2_cta: "Ouvrir DB2 →",
-    yt_db2: "Playlist YouTube (TV & Conférences)",
-    c3_badge: "🎬 DB3 · Chaîne officielle",
-    c3_title: "Archive de la chaîne YouTube officielle",
-    c3_desc: "138 vidéos de la chaîne officielle de Jean-Pierre Petit portant sur le modèle cosmologique Janus, Plugstar, la critique d'ITER, la MHD et les débats scientifiques.",
-    c3_m1: "📺 138 vidéos", c3_m2: "🎯 1 013 mentions", c3_m3: "📖 733 épisodes",
-    c3_cta: "Ouvrir DB3 →",
-    yt_db3: "Chaîne YouTube officielle (@Jean-Pierre-PETIT)",
-    note_title: "💡 Mode d'emploi & Notes :",
-    note_body: "Cliquez sur un repère temporel (▶ 00:00) pour lancer la vidéo YouTube au moment exact. Les playlists YouTube peuvent comporter quelques doublons ou vidéos manquantes. La langue, la taille du texte et le thème sont conservés entre les trois bases, et les titres ainsi que les citations originales en français sont préservés tels quels.",
-    links_title: "🌐 Site associé & Contact",
-    links_desc: "Accédez au site Janus Model Japan ou au formulaire de contact.",
-    link_site: "🌐 Site Janus Model Japan ↗",
-    link_contact: "✉️ Formulaire de contact ↗"
+    page_title: "Archives complètes de Jean-Pierre Petit (DB1–DB4)",
+    nav_home: "Accueil", nav_db1: "DB1 : Interviews (86)", nav_db2: "DB2 : TV & Conférences (43)", nav_db3: "DB3 : Chaîne officielle (138)", nav_db4: "DB4 : Site & Documents",
+    title: "Archives complètes de Jean-Pierre Petit",
+    last_updated: "Mis à jour : 2026-12-22",
+    subtitle: "Base de données interrogeable de l'astrophysicien Jean-Pierre Petit : 267 vidéos (interviews, émissions TV, conférences, chaîne YouTube officielle) ainsi que l'arborescence complète de jp-petit.org, 26 ans de Nouveautés, les lettres UMMO et la correspondance.",
+    stat_videos: "Vidéos indexées", stat_nodes: "Nœuds du site", stat_blog: "Nouveautés (2000–2026)", stat_ummo: "Documents UMMO", stat_letters: "Correspondance",
+    font_lbl: "Taille du texte :", font_normal: "Normal", font_large: "Grand", font_xlarge: "Très grand",
+    theme_lbl: "Thème :", theme_dark: "Sombre", theme_light: "Clair",
+    sec_video: "Archives vidéo des interventions (DB1 – DB3)",
+    sec_site: "Site personnel, Nouveautés, UMMO & Correspondance (DB4)",
+    db1_badge: "DB1 · INTERVIEWS", db1_title: "Anatomie académique & Interviews", db1_desc: "Analyse sur 7 domaines (modèle JANUS, MHD, topologie, UMMO, philosophie) et 86 interviews indexées par thèmes, épisodes et citations.", db1_m1: "86 vidéos", db1_m2: "7 domaines", db1_m3: "642 épisodes", db1_cta: "Ouvrir DB1 →",
+    db2_badge: "DB2 · TV & CONFÉRENCES", db2_title: "Émissions TV & Conférences publiques", db2_desc: "43 passages TV, conférences scientifiques et démonstrations MHD classés par thèmes et chronologie.", db2_m1: "43 vidéos", db2_m2: "281 occurrences", db2_m3: "226 épisodes", db2_cta: "Ouvrir DB2 →",
+    db3_badge: "DB3 · CHAÎNE OFFICIELLE", db3_title: "Chaîne YouTube officielle", db3_desc: "138 vidéos de la chaîne officielle de J.-P. Petit : modèle JANUS, Plugstars, critiques d'ITER, MHD et débats scientifiques.", db3_m1: "138 vidéos", db3_m2: "1 013 occurrences", db3_m3: "733 épisodes", db3_cta: "Ouvrir DB3 →",
+    db4_tree_title: "Arborescence complète de jp-petit.org", db4_tree_desc: "Explorateur interactif des 65 répertoires et 2 962 nœuds du site officiel (1 193 pages HTML, 1 107 PDF, 662 médias).", db4_tree_cta: "Ouvrir l'arborescence →",
+    db4_blog_title: "Nouveautés / Blog (2000–2026)", db4_blog_desc: "911 entrées datées filtrables par année, thème et mot-clé, avec liens directs vers les articles et PDF.", db4_blog_cta: "Ouvrir les Nouveautés →",
+    db4_ummo_title: "Lettres et documents UMMO", db4_ummo_desc: "Index chronologique structuré de 294 documents UMMO (références Darnaude/Farriols, PDF français et scans espagnols).", db4_ummo_cta: "Ouvrir la base UMMO →",
+    db4_let_title: "Correspondance & Débats", db4_let_desc: "92 lettres, lettres ouvertes et réponses (Damour, Luminet, Souriau, Sakharov, Hossenfelder, Combes, Académie des Sciences).", db4_let_cta: "Ouvrir la correspondance →",
+    hint_title: "Astuce :", hint_body: "La langue (日本語 / English / Français), la taille du texte et le thème sombre/clair sont partagés entre DB1, DB2, DB3 et DB4."
   }
 };
 
 function detectLang() {
-  const p = new URLSearchParams(window.location.search).get('lang');
-  if (p === 'ja' || p === 'en' || p === 'fr') return p;
   try {
     const s = localStorage.getItem('jpp_db_lang');
     if (s === 'ja' || s === 'en' || s === 'fr') return s;
   } catch (e) {}
   return 'ja';
 }
-
 function setGoogTransCookie(lang) {
   const host = window.location.hostname;
   if (lang === 'ja') {
@@ -623,10 +299,7 @@ function setGoogTransCookie(lang) {
     if (host) document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host + ';';
   }
 }
-
-let curLang = detectLang();
 function applyLang(lang) {
-  curLang = lang;
   try { localStorage.setItem('jpp_db_lang', lang); } catch (e) {}
   setGoogTransCookie(lang);
   document.documentElement.lang = lang;
@@ -638,8 +311,8 @@ function applyLang(lang) {
   });
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 }
-
 function applyA11y(fontMode, themeMode) {
+  document.documentElement.classList.toggle('theme-light', themeMode === 'light');
   document.body.classList.remove('font-large', 'font-xlarge', 'theme-light');
   if (fontMode === 'large') document.body.classList.add('font-large');
   if (fontMode === 'xlarge') document.body.classList.add('font-xlarge');
@@ -658,7 +331,7 @@ try {
   curTheme = localStorage.getItem('jpp_db_theme') || 'dark';
 } catch (e) {}
 applyA11y(curFont, curTheme);
-applyLang(curLang);
+applyLang(detectLang());
 
 document.querySelectorAll('.a11y-btn[data-font]').forEach(b => b.addEventListener('click', () => { curFont = b.dataset.font; applyA11y(curFont, curTheme); }));
 document.querySelectorAll('.a11y-btn[data-theme]').forEach(b => b.addEventListener('click', () => { curTheme = b.dataset.theme; applyA11y(curFont, curTheme); }));
